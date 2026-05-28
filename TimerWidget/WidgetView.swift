@@ -32,7 +32,7 @@ struct WidgetView: View {
 
         if index <= completed {
             return Color(hex: "#6ec47a")  // completed: green
-        } else if index == current {
+        } else if let current = current, index == current {
             return Color(hex: "#6ec47a").opacity(0.5)  // in progress: dim green
         } else {
             return Color(hex: "#444444")  // pending: dark gray
