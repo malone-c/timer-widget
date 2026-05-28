@@ -21,6 +21,8 @@ targets:
         INFOPLIST_FILE: TimerWidget/Info.plist
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_IDENTITY: "-"
+    dependencies:
+      - sdk: ServiceManagement.framework
     entitlements:
       path: TimerWidget/TimerWidget.entitlements
       properties: {}
