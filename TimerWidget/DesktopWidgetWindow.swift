@@ -23,7 +23,6 @@ final class DesktopWidgetWindow: NSPanel {
         host.translatesAutoresizingMaskIntoConstraints = false
         contentView = host
 
-        setFrameAutosaveName("DesktopWidget")
         orderFrontRegardless()
     }
 
