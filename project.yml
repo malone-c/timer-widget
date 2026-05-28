@@ -1,0 +1,39 @@
+name: TimerWidget
+options:
+  bundleIdPrefix: com.cm
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "15.0"
+
+targets:
+  TimerWidget:
+    type: application
+    platform: macOS
+    sources:
+      - path: TimerWidget
+        excludes:
+          - "**/*.md"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cm.TimerWidget
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        INFOPLIST_FILE: TimerWidget/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+    entitlements:
+      path: TimerWidget/TimerWidget.entitlements
+      properties: {}
+
+  TimerWidgetTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: TimerWidgetTests
+    dependencies:
+      - target: TimerWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cm.TimerWidgetTests
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
