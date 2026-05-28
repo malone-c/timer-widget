@@ -5,15 +5,8 @@ struct ClockView: View {
     let date: Date
 
     // Full 12-hour ring: 4 complete 180-min cycles
-    private static let ringSegments: [(ScheduleState.Phase, Int)] = {
-        let cycle: [(ScheduleState.Phase, Int)] = [
-            (.longBreak,  35 * 60), (.work, 25 * 60), (.shortBreak,  5 * 60),
-            (.work,       25 * 60), (.shortBreak,  5 * 60), (.work, 25 * 60),
-            (.shortBreak,  5 * 60), (.work, 25 * 60), (.shortBreak,  5 * 60),
-            (.work,       25 * 60),
-        ]
-        return Array(repeating: cycle, count: 4).flatMap { $0 }
-    }()
+    private static let ringSegments: [(ScheduleState.Phase, Int)] =
+        Array(repeating: ScheduleEngine.segments, count: 4).flatMap { $0 }
 
     var body: some View {
         Canvas { context, size in
@@ -72,7 +65,7 @@ struct ClockView: View {
             tick.addLine(to: CGPoint(x: center.x + innerR * cos, y: center.y + innerR * sin))
             context.stroke(tick, with: .color(Color(hex: "#555555")), lineWidth: 1)
 
-            let label = isPM ? (h == 0 ? "12" : "\(h + 12)") : "\(h)"
+            let label = h == 0 ? "12" : isPM ? "\(h + 12)" : "\(h)"
             let labelPt = CGPoint(x: center.x + labelR * cos, y: center.y + labelR * sin)
             context.draw(
                 Text(label).font(.system(size: 9)).foregroundColor(Color(hex: "#666666")),
